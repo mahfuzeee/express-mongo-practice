@@ -1,5 +1,3 @@
-const { base } = require("../../models/Product");
-
 const controller = new AbortController();
 
 const timeoutMs = Number(process.env.LLM_TIMEOUT_MS || 30000);
@@ -49,7 +47,9 @@ const generateProductDescription = async (prompt) => {
                 type: "object",
                 properties: {
                   storage: { type: "string" },
-                  color: { type: "string" },
+                  color: { type: "array", items: { type: "string" } },
+                  processor: { type: "string" },
+                  ram: { type: "string" },
                   battery: { type: "string" },
                   warranty: { type: "string" },
                   dimensions: { type: "string" },
@@ -60,6 +60,8 @@ const generateProductDescription = async (prompt) => {
                 required: [
                   "storage",
                   "color",
+                  "processor",
+                  "ram",
                   "battery",
                   "warranty",
                   "dimensions",

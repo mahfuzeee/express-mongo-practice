@@ -55,7 +55,9 @@ const productSchema = new mongoose.Schema(
 
     specs: {
       storage: String,
-      color: String,
+      color: Array,
+      processor: String,
+      ram: String,
       battery: String,
       warranty: String,
       dimensions: String,
