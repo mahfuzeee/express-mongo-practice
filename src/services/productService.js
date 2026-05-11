@@ -2,9 +2,13 @@ const Product = require("../models/Product");
 const Category = require("../models/Category");
 const Brand = require("../models/Brand");
 
-const llmService = require("./llm/llmService");
+const {
+  generateProductDescription,
+  generateProductSpecs,
+} = require("./llm/llmService");
 const {
   buildProductDescriptionPrompt,
+  buildProductSpecsPrompt,
 } = require("../prompts/productDescriptionPrompt");
 
 const productSelectFields =
@@ -76,15 +80,23 @@ const createProduct = async (payload) => {
   }
 
   const prompt = buildProductDescriptionPrompt(payload);
+  const specsPrompt = buildProductSpecsPrompt(payload);
 
   let description;
+  let specs;
 
   try {
-    const llmResult = await llmService.generateProductDescription(prompt);
+    const llmResult = await generateProductDescription(prompt);
+    //const llmSpecsResult = await generateProductSpecs(specsPrompt);
+    //specs = llmSpecsResult.specs;
     description = llmResult.description;
     console.log("Generated product description:", description);
+    //console.log("Generated product specs:", specs);
   } catch (error) {
-    description = `${payload.name} is a ${payload.category} product from ${payload.brand}, designed for customers looking for a reliable and practical option.`;
+    //description = `${payload.name} is a ${payload.category} product from ${payload.brand}, designed for customers looking for a reliable and practical option.`;
+    description = "Cannot generate description at the moment.";
+    specs = {};
+    console.error("Error generating data:", error);
   }
 
   const product = await Product.create({
@@ -97,7 +109,7 @@ const createProduct = async (payload) => {
     category: category._id,
     remark: payload.remark,
     stock: payload.stock || 0,
-    specs: payload.specs || {},
+    specs,
     status: "active",
   });
 
