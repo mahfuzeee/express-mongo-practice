@@ -8,7 +8,6 @@ const { productCreateLimiter } = require("../middlewares/rateLimiter");
 
 const router = express.Router();
 
-
 /**
  * @swagger
  * /api/products:
@@ -55,21 +54,6 @@ const router = express.Router();
  *               stock:
  *                 type: number
  *                 example: 30
- *               specs:
- *                 type: object
- *                 properties:
- *                   storage:
- *                     type: string
- *                     example: 256GB
- *                   color:
- *                     type: string
- *                     example: Natural Titanium
- *                   battery:
- *                     type: string
- *                     example: Long-lasting battery
- *                   warranty:
- *                     type: string
- *                     example: 1 Year
  *     responses:
  *       201:
  *         description: Product created successfully
@@ -80,11 +64,7 @@ const router = express.Router();
  *       429:
  *         description: Too many requests
  */
-router.post(
-  "/products",
-  productCreateLimiter,
-  productController.createProduct
-);
+router.post("/products", productCreateLimiter, productController.createProduct);
 
 /**
  * @swagger
@@ -155,7 +135,7 @@ router.get("/sliders", sliderController.getSliders);
  */
 router.get(
   "/products/category/:category",
-  productController.getProductsByCategory
+  productController.getProductsByCategory,
 );
 
 /**

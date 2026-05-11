@@ -2,13 +2,9 @@ const Product = require("../models/Product");
 const Category = require("../models/Category");
 const Brand = require("../models/Brand");
 
-const {
-  generateProductDescription,
-  generateProductSpecs,
-} = require("./llm/llmService");
+const { generateProductDescription } = require("./llm/llmService");
 const {
   buildProductDescriptionPrompt,
-  buildProductSpecsPrompt,
 } = require("../prompts/productDescriptionPrompt");
 
 const productSelectFields =
@@ -80,7 +76,6 @@ const createProduct = async (payload) => {
   }
 
   const prompt = buildProductDescriptionPrompt(payload);
-  const specsPrompt = buildProductSpecsPrompt(payload);
 
   let description;
   let specs;
@@ -90,8 +85,9 @@ const createProduct = async (payload) => {
     //const llmSpecsResult = await generateProductSpecs(specsPrompt);
     //specs = llmSpecsResult.specs;
     description = llmResult.description;
+    specs = llmResult.specs;
     console.log("Generated product description:", description);
-    //console.log("Generated product specs:", specs);
+    console.log("Generated product specs:", specs);
   } catch (error) {
     //description = `${payload.name} is a ${payload.category} product from ${payload.brand}, designed for customers looking for a reliable and practical option.`;
     description = "Cannot generate description at the moment.";

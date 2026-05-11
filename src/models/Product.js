@@ -58,6 +58,10 @@ const productSchema = new mongoose.Schema(
       color: String,
       battery: String,
       warranty: String,
+      dimensions: String,
+      weight: String,
+      material: String,
+      size: String,
     },
 
     status: {
