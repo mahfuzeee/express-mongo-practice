@@ -1,21 +1,23 @@
-const controller = new AbortController();
+//Function to call Gemini API to generate product data based on a prompt
+const generateProductData = async (prompt) => {
+  const controller = new AbortController();
 
-const timeoutMs = Number(process.env.LLM_TIMEOUT_MS || 30000);
+  const timeoutMs = Number(process.env.LLM_TIMEOUT_MS || 30000);
 
-const timeout = setTimeout(() => {
-  controller.abort();
-}, timeoutMs);
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, timeoutMs);
 
-const model = process.env.AI_MODEL || "gemini-2.5-flash";
+  const model = process.env.AI_MODEL || "gemini-2.5-flash";
 
-const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-const generateProductDescription = async (prompt) => {
   try {
     if (!process.env.GEMINI_API_KEY) {
       throw new Error("GEMINI_API_KEY is missing");
     }
 
+    // Call Gemini API to generate product description and specs based on the prompt
     const response = await fetch(apiUrl, {
       method: "POST",
       signal: controller.signal,
@@ -119,5 +121,5 @@ const generateProductDescription = async (prompt) => {
 };
 
 module.exports = {
-  generateProductDescription,
+  generateProductData,
 };
